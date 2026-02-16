@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Hiring Manager</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="loginSection" class="auth-container">
+        <div class="auth-card">
+            <h2>Admin Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn primary">Login</button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboardSection" class="dashboard-container" style="display: none;">
+        <header class="dashboard-header">
+            <div class="container header-inner">
+                <h1>Hiring Dashboard</h1>
+                <button id="logoutBtn" class="btn outline">Logout</button>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Applications</h3>
+                    <span id="totalApps">0</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="appsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Experience</th>
+                            <th>Applied At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appsBody">
+                        <!-- Applications will be rendered here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="detailsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalName">Applicant Details</h2>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <label>Email:</label>
+                    <span id="detailEmail"></span>
+                </div>
+                <div class="detail-item">
+                    <label>Phone:</label>
+                    <span id="detailPhone"></span>
+                </div>
+                <div class="detail-item">
+                    <label>LinkedIn:</label>
+                    <a id="detailLinkedin" href="#" target="_blank">View Profile</a>
+                </div>
+                <div class="detail-item">
+                    <label>Portfolio:</label>
+                    <a id="detailPortfolio" href="#" target="_blank">View Portfolio</a>
+                </div>
+                <div class="detail-item full-width">
+                    <label>Why this role?</label>
+                    <p id="detailWhy"></p>
+                </div>
+                <div class="detail-item">
+                    <label>Resume:</label>
+                    <a id="detailResume" href="#" target="_blank" class="btn small">Download Resume</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+
+</html>
